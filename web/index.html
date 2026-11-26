@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aevum Payee — Confirmation of Payee + Escrowed tUSD8 Payments</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 0 16px 64px; max-width: 860px; margin-inline: auto; line-height: 1.5; }
+  header { padding: 28px 0 8px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .sub { opacity: .75; margin: 0 0 16px; }
+  .card { border: 1px solid #8885; border-radius: 12px; padding: 16px; margin: 14px 0; }
+  .card h2 { margin: 0 0 8px; font-size: 18px; }
+  label { display: block; font-size: 13px; opacity: .8; margin: 10px 0 2px; }
+  input, select { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #8888; font-size: 15px; background: inherit; color: inherit; }
+  button { margin-top: 12px; padding: 10px 16px; border-radius: 9px; border: 0; background: #2563eb; color: #fff; font-size: 15px; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.secondary { background: #475569; }
+  .ok { color: #16a34a; font-weight: 700; }
+  .bad { color: #dc2626; font-weight: 700; }
+  .mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
+  #log { white-space: pre-wrap; font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #0001; border-radius: 8px; padding: 12px; min-height: 90px; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid #8888; font-size: 13px; margin-right: 6px; }
+  a { color: #2563eb; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aevum Payee</h1>
+  <p class="sub">Confirmation of Payee + escrowed invoice payment in <b>tUSD8</b> on Aevum Testnet (chain 44005). Check <i>who</i> you're paying before you sign — then lock the payment in escrow until delivery is confirmed.</p>
+  <p><span class="pill">Track: Confirmation of Payee</span><span class="pill">Aevum Builder Challenge #1</span><span class="pill">Testnet only — no real money</span></p>
+  <p id="netStatus">Not connected.</p>
+  <button id="connectBtn">Connect wallet</button>
+  <button id="addChainBtn" class="secondary">Add Aevum Testnet to wallet</button>
+</header>
+
+<section class="card">
+  <h2>Step 1 — Register as a payee</h2>
+  <p>Your address gets a human-readable name on-chain, so payers can verify you.</p>
+  <label for="regName">Your payee name</label>
+  <input id="regName" placeholder="e.g. Warung Kilat — Acme Supplies" maxlength="64">
+  <button id="registerBtn">Register my name</button>
+  <p id="regResult"></p>
+</section>
+
+<section class="card">
+  <h2>Step 2 — Verify the payee (before you pay)</h2>
+  <p>Enter the recipient address and the name you expect. <b>Only proceed if it says MATCH.</b></p>
+  <label for="verifyAddr">Recipient address</label>
+  <input id="verifyAddr" placeholder="0x…">
+  <label for="verifyName">Expected name (exactly as registered)</label>
+  <input id="verifyName" placeholder="e.g. Warung Kilat — Acme Supplies">
+  <button id="verifyBtn">Check payee</button>
+  <p id="verifyResult"></p>
+</section>
+
+<section class="card">
+  <h2>Step 3 — Create an invoice (payer)</h2>
+  <p>Only a <b>registered</b> payee can be invoiced — the contract enforces it.</p>
+  <label for="invPayee">Payee address (must be registered)</label>
+  <input id="invPayee" placeholder="0x…">
+  <label for="invAmount">Amount (tUSD8)</label>
+  <input id="invAmount" type="number" min="0" step="0.000001" placeholder="e.g. 10">
+  <label for="invMemo">Memo</label>
+  <input id="invMemo" placeholder="e.g. INV-001 — 50kg kopi">
+  <label for="invExpiry">Expiry (days)</label>
+  <input id="invExpiry" type="number" min="1" value="7">
+  <button id="createBtn">Create invoice</button>
+  <p id="createResult"></p>
+</section>
+
+<section class="card">
+  <h2>Step 4 — Fund the escrow</h2>
+  <p>Approve tUSD8, then lock it in the invoice escrow.</p>
+  <label for="fundId">Invoice ID</label>
+  <input id="fundId" type="number" min="0" placeholder="e.g. 0">
+  <button id="approveBtn">1. Approve tUSD8</button>
+  <button id="fundBtn">2. Fund escrow</button>
+  <p id="fundResult"></p>
+</section>
+
+<section class="card">
+  <h2>Step 5 — Confirm delivery &amp; release (payer only)</h2>
+  <p>Only the payer can release. The payee cannot pay themselves.</p>
+  <label for="relId">Invoice ID</label>
+  <input id="relId" type="number" min="0" placeholder="e.g. 0">
+  <button id="releaseBtn">Confirm delivery — release to payee</button>
+  <button id="refundBtn" class="secondary">Refund to payer instead</button>
+  <p id="relResult"></p>
+</section>
+
+<section class="card">
+  <h2>Step 6 — Look up an invoice</h2>
+  <label for="lookId">Invoice ID</label>
+  <input id="lookId" type="number" min="0" placeholder="e.g. 0">
+  <button id="lookBtn" class="secondary">Look up</button>
+  <p id="lookResult" class="mono"></p>
+</section>
+
+<section class="card">
+  <h2>Activity log</h2>
+  <div id="log">Ready. Connect a wallet on Aevum Testnet (44005) to begin.</div>
+  <p class="mono" id="contracts"></p>
+</section>
+
+<footer>
+  <p class="sub">Contracts: <span class="mono" id="addrLine"></span><br>
+  tUSD8: <span class="mono">0x456569838f1d43009A91ebA4263147Afd7233483</span> (6 decimals) ·
+  Explorer: <a href="https://explorer-test.qday.info" target="_blank" rel="noopener">explorer-test.qday.info</a> ·
+  Faucet: <a href="https://faucet.qday.info" target="_blank" rel="noopener">faucet.qday.info</a></p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
