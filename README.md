@@ -71,7 +71,7 @@ test stablecoin **tUSD8**.
     [`0x3df072ba…`](https://explorer-test.qday.info/tx/0x3df072ba3ddc923a62a3d00935aee29428207c3dfd7a8dd8b202e8dbfa239b9c);
     `refundInvoice(1)` (status Funded → **Refunded**, deployer back to 8 tUSD8):
     [`0xb838d960…`](https://explorer-test.qday.info/tx/0xb838d960d3fe1a28107002a6eafddbf64b45fb4880db546922be618c48bcc90b)
-- **Deployed from commit:** `TODO — fill after push`
+- **Deployed from commit:** `d17187983de6c1d38efccbc415ff1d61bf05c32c` (tree deployed to testnet 27 Nov 2026 ~23:41 WIB)
 
 ## Architecture
 
@@ -181,6 +181,6 @@ python3 -m http.server 8000
 
 - Challenge: https://dorahacks.io/hackathon/qday
 - Track: Confirmation of Payee · Solo entry
-- Live demo: `TODO — deployed web URL`
-- Demo video: `TODO — video URL (under 3 min)`
+- Live demo: https://bayusd.github.io/aevum-payee/web/
+- Demo video: https://raw.githubusercontent.com/bayusd/aevum-payee/main/demo-video.mp4 (97 s, rendered locally with PIL + ffmpeg + TTS from the real testnet run)
 - Contact: Telegram `@Masapekecil` · Discord `bayujorsh`

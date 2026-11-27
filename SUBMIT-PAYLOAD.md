@@ -60,9 +60,9 @@ deployed commit are listed in the README instead.
 ## Links
 
 - **GitHub repo (public, MIT):** https://github.com/bayusd/aevum-payee
-- **Live deployment / demo:** TODO — deployed `web/` URL (static host)
-- **Demo video (<3 min):** TODO — video URL (rendered locally, real screenshots)
-- **Deployed commit:** TODO — commit hash that was deployed
+- **Live deployment / demo:** https://bayusd.github.io/aevum-payee/web/
+- **Demo video (<3 min):** https://raw.githubusercontent.com/bayusd/aevum-payee/main/demo-video.mp4 (97 s, rendered locally with PIL + ffmpeg + TTS from the real testnet run)
+- **Deployed commit:** `d17187983de6c1d38efccbc415ff1d61bf05c32c`
 - **Deployed:** 27 Nov 2026 ~23:41 WIB by `0x7853c516E002083Ff808dE545265b5C84A8ad0CE`
 - **Contracts (Aevum Testnet, chain 44005):**
   - PayeeRegistry: `0x1c27074bA62cD0f5531faaDf0625e8f62587e05D` — deploy tx
